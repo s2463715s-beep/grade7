@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>文鼎國一班級小站 v12.2</title>
+  <title>文鼎測試班級系統 v12.2</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -785,7 +785,7 @@
   <meta name="theme-color" content="#2563eb" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="國一班" />
+  <meta name="apple-mobile-web-app-title" content="測試班級" />
   <link rel="apple-touch-icon" href="icon-192.png" />
 </head>
 <body>
@@ -794,7 +794,7 @@
     <div class="brand">
       <div class="brand-badge">文</div>
       <div>
-        <div class="brand-title">文鼎國一班級小站</div>
+        <div class="brand-title">文鼎測試班級系統</div>
         <div class="brand-sub" id="saveStatusSub">補習班班導師管理系統 v12.2</div>
       </div>
     </div>
@@ -810,7 +810,7 @@
       <div class="card hero">
         <div class="hero-top">
           <div>
-            <h2 id="heroTitle">國一衝刺，一起穩穩進步！</h2>
+            <h2 id="heroTitle">測試班級，一起穩穩進步！</h2>
             <p id="heroSubtitle">行程、值日生銷次數、段考成績試算都在這裡。</p>
           </div>
           <div class="countdown-box">
@@ -1493,7 +1493,7 @@
 
     // 預設資料
     let homeConfig = {
-      title: "國一衝刺，一起穩穩進步！",
+      title: "測試班級，一起穩穩進步！",
       subtitle: "行程、值日生銷次數、段考成績試算都在這裡。",
       examDate: "2027-01-14"
     };
@@ -1862,7 +1862,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `文鼎國一班級資料備份_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `文鼎測試班級級資料備份_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -3188,7 +3188,7 @@
       const body = rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}<br><span style="font-size:11px;">${r.term.replace("115學年 ","").replace("第1學期","上學期").replace("第2學期","下學期")}</span></td>${subjectKeys.map(k=>{const cur=r.scores[k]??"-";const pv=r.prevScores?r.prevScores[k]:null;const d=pv!=null?cur-pv:null;const dt=d===null?"":`<br><span style="font-size:11px;color:${d>=0?"#16a34a":"#dc2626"};">上次${pv} ${d>=0?"+":""}${d}</span>`;return r.enrolled.includes(k)?`<td style="background:#fef3c7;font-weight:800;">★${cur}${dt}</td>`:`<td style="color:#999;">${cur}${dt}</td>`;}).join("")}<td>${r.total}</td><td>${r.classRank}</td><td>${r.schoolRank}</td><td style="text-align:left;font-size:12px;">${r.details.length ? "核對明細：" + r.details.join("；") : "核對明細：無獎項"}</td><td>$${r.reward}</td><td>$${r.deduction}</td><td>${r.prevCarry?`上次欠扣 $${-r.prevCarry}<br>`:""}<b>實領 $${r.net}</b>${r.carry?`<br><span style="color:#dc2626;">欠扣 $${-r.carry} 累積下次</span>`:""}</td></tr>`).join("");
       const box=document.createElement("div");
       box.innerHTML=`<div style="font-family:'Microsoft JhengHei',sans-serif;padding:24px;background:#fff;width:1100px;">
-        <h2 style="text-align:center;">文鼎國一班 ${onlyName?onlyName+" 歷年成績與獎學金":"成績單與獎學金彙整"}</h2>
+        <h2 style="text-align:center;">文鼎測試班級 ${onlyName?onlyName+" 歷年成績與獎學金":"成績單與獎學金彙整"}</h2>
         <p>${rangeStart}～${rangeEnd}｜★黃底＝有補習科目｜匯出日期：${new Date().toLocaleDateString("zh-TW")}</p>
         <table style="width:100%;border-collapse:collapse;font-size:13px;"><style>th,td{border:1px solid #999;padding:6px;text-align:center;}th{background:#eef2ff;}</style>
         <tr><th>#</th><th>姓名</th>${head}<th>總分</th><th>班排</th><th>校排</th><th>獎金計算明細</th><th>獎金</th><th>扣款</th><th>實際可領</th></tr>${body}</table>
@@ -3202,7 +3202,7 @@
         const pdf=new window.jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
         const img=canvas.toDataURL("image/jpeg",0.92), hmm=canvas.height*297/canvas.width;
         let y=0; while(y<hmm){ if(y>0) pdf.addPage(); pdf.addImage(img,"JPEG",0,-y,297,hmm); y+=210; }
-        pdf.save("文鼎國一_成績獎學金彙整_"+new Date().toISOString().slice(0,10)+".pdf");
+        pdf.save("文鼎測試班級_成績獎學金彙整_"+new Date().toISOString().slice(0,10)+".pdf");
       }catch(e){ alert("PDF 下載失敗："+e.message); }
       box.remove();
     }
@@ -3453,7 +3453,7 @@
 
         ctx.fillStyle = "#0f172a";
         ctx.font = "bold 23px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
-        ctx.fillText(`文鼎國一 — ${pageObj.termTitle} 全班成績單（不含獎學金）`, marginX, topMargin + 18);
+        ctx.fillText(`文鼎測試班級 — ${pageObj.termTitle} 全班成績單（不含獎學金）`, marginX, topMargin + 18);
 
         ctx.fillStyle = "#475569";
         ctx.font = "14px 'Noto Sans TC', 'Microsoft JhengHei', sans-serif";
@@ -3738,7 +3738,7 @@
           const cells=subjectKeys.map(k=>terms.map(t=>{const ex=(stu.exams||[]).find(e=>e.term===t);return `<td>${ex?ex.scores[k]:"-"}</td>`;}).join("")).join("");
           return `<tr><td>${i+1}</td><td>${stu.studentName}</td>${cells}${ranks}</tr>`;
         }).join("");
-        pagesHtml+=`<div style="page-break-after:always;padding:24px;"><h2 style="text-align:center;">文鼎國一班 全班成績單（${label}）</h2>
+        pagesHtml+=`<div style="page-break-after:always;padding:24px;"><h2 style="text-align:center;">文鼎測試班級 全班成績單（${label}）</h2>
         <table style="width:100%;border-collapse:collapse;font-size:12px;"><style>th,td{border:1px solid #999;padding:4px;text-align:center;}th{background:#eef2ff;}</style>
         <tr><th rowspan="2">#</th><th rowspan="2">姓名</th>${head}<th colspan="3">班排</th><th colspan="3">校排</th></tr><tr>${sub}<th>1</th><th>2</th><th>3</th><th>1</th><th>2</th><th>3</th></tr>${body}</table></div>`;
       }
@@ -3756,7 +3756,7 @@
           if(i>0) pdf.addPage();
           pdf.addImage(canvas.toDataURL("image/jpeg",0.92),"JPEG",0,0,297,canvas.height*297/canvas.width);
         }
-        pdf.save("文鼎國一_全班成績單_"+new Date().toISOString().slice(0,10)+".pdf");
+        pdf.save("文鼎測試班級_全班成績單_"+new Date().toISOString().slice(0,10)+".pdf");
       }catch(e){ alert("PDF 下載失敗："+e.message); }
       box.remove();
     }
@@ -3815,8 +3815,8 @@
       const target = studentGradeStore.find(s => s.studentName === name);
       await downloadSingleStudentPdfFile(
         target,
-        `文鼎國一 — ${name} 段考成績單`,
-        `文鼎國一_${name}_成績單_${dateStr}.pdf`
+        `文鼎測試班級 — ${name} 段考成績單`,
+        `文鼎測試班級_${name}_成績單_${dateStr}.pdf`
       );
     }
 
